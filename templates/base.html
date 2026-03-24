@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Car4U | Vehicle Service Network{% endblock %}</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'images/car4u_logo_2.png' %}">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS (optional) -->
+    <link rel="stylesheet" href="{% static 'css/car4u.css' %}">
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Navbar -->
+   <nav class="bg-black/60 text-white px-6 py-4 flex justify-between items-center">
+    <div class="w-[10%]">
+   <img src="{% static 'images/car4u_logo_2.png' %}" style="width:16%;" class="rounded-full  md: absolute z-50 left-0 -top-[87px] "/>
+    </div>
+   
+    <a href="/">
+    <h1 class="text-xl font-bold">
+
+       <span class="text-green-400 text-3xl">C</span>ar<span class="text-green-400 text-3xl">4U</span></h1>
+</a>
+    <div class="space-x-4">
+        {% if request.user.is_authenticated %}
+
+            <!-- Logged-in user -->
+            <span class="font-medium">
+                Hi, {{ request.user.username }}
+            </span>
+
+            {% if request.user.role == 'customer' %}
+                <a href="{% url 'customer_dashboard' %}" class="hover:underline">
+                    Dashboard
+                </a>
+            {% elif request.user.role == 'owner' %}
+                <a href="{% url 'owner_dashboard' %}" class="hover:underline">
+                    Dashboard
+                </a>
+            {% endif %}
+
+            <a href="{% url 'logout' %}" class="bg-red-500 px-3 py-1 rounded hover:bg-red-600">
+                Logout
+            </a>
+
+        {% else %}
+
+            <!-- Guest user -->
+            <a href="{% url 'login' %}" class="hover:underline">Login</a>
+            <a href="{% url 'register' %}" class="hover:underline">Register</a>
+
+        {% endif %}
+    </div>
+</nav>
+
+
+    <!-- Main Content -->
+    <main class="container mx-auto p-6">
+        {% if messages %}
+<div class="max-w-md mx-auto mt-4">
+    {% for message in messages %}
+        <div
+            class="
+            px-4 py-3 rounded mb-3 text-sm
+            {% if message.tags == 'success' %}
+                bg-green-100 text-green-700
+            {% elif message.tags == 'error' %}
+                bg-red-100 text-red-700
+            {% else %}
+                bg-blue-100 text-blue-700
+            {% endif %}
+            ">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+        {% block content %}
+        <!-- Page content goes here -->
+        {% endblock content %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white text-center py-4 mt-10">
+        © 2026 Car4U | Integrated Vehicle Service Network
+    </footer>
+
+</body>
+</html>

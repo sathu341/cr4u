@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Inventory Management{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-6 py-8">
+
+  <h2 class="text-3xl font-bold mb-6">📦 Inventory Management</h2>
+
+  <!-- Garage Selector -->
+  <form method="GET" class="mb-6">
+    <select name="garage" onchange="this.form.submit()"
+            class="border p-2 rounded w-64">
+      <option value="">Select Garage</option>
+      {% for g in garages %}
+        <option value="{{ g.id }}" {% if selected_garage_id == g.id|stringformat:"s" %}selected{% endif %}>
+          {{ g.name }}
+        </option>
+      {% endfor %}
+    </select>
+  </form>
+
+  {% if selected_garage_id %}
+
+  <!-- Add Spare Part -->
+  <div class="bg-white shadow rounded p-6 mb-8">
+    <h3 class="text-xl font-semibold mb-4">➕ Add Spare Part</h3>
+    <form method="POST" class="grid grid-cols-2 gap-4">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="col-span-2 bg-blue-600 text-white py-2 rounded">
+        Add Part
+      </button>
+    </form>
+  </div>
+
+  <!-- Inventory Table -->
+  <div class="bg-white shadow rounded-lg overflow-x-auto">
+    <table class="w-full">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="p-3 text-left">Part</th>
+          <th class="p-3">Brand</th>
+          <th class="p-3">Qty</th>
+          <th class="p-3">Price</th>
+          <th class="p-3">Status</th>
+          <th class="p-3">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for part in parts %}
+        <tr class="border-t">
+          <td class="p-3">{{ part.name }}</td>
+          <td class="p-3">{{ part.brand }}</td>
+          <td class="p-3">{{ part.quantity }}</td>
+          <td class="p-3">₹{{ part.price }}</td>
+
+          <td class="p-3">
+            {% if part.low_stock %}
+              <span class="px-2 py-1 text-sm bg-red-100 text-red-700 rounded">
+                Low Stock
+              </span>
+            {% else %}
+              <span class="px-2 py-1 text-sm bg-green-100 text-green-700 rounded">
+                Available
+              </span>
+            {% endif %}
+          </td>
+
+          <td class="p-3 flex gap-2">
+            <a href="{% url 'edit_spare_part' part.id %}"
+               class="bg-yellow-500 text-white px-3 py-1 rounded text-sm">
+              Edit
+            </a>
+
+            <a href="{% url 'delete_spare_part' part.id %}"
+               onclick="return confirm('Delete this part?')"
+               class="bg-red-600 text-white px-3 py-1 rounded text-sm">
+              Delete
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center p-6 text-gray-500">
+            No spare parts added
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% endif %}
+
+</div>
+{% endblock %}

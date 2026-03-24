@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Reports & Analytics{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-6 py-8">
+
+  <h2 class="text-3xl font-bold mb-6">📊 Reports & Analytics</h2>
+
+  <!-- Garage Selector -->
+  <form method="get" class="mb-6">
+    <select name="garage" onchange="this.form.submit()"
+      class="border p-2 rounded w-64">
+      <option value="">Select Garage</option>
+      {% for g in garages %}
+        <option value="{{ g.id }}"
+          {% if selected_garage_id == g.id|stringformat:"s" %}selected{% endif %}>
+          {{ g.name }}
+        </option>
+      {% endfor %}
+    </select>
+  </form>
+
+  {% if garage %}
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white p-6 shadow rounded">
+      <p class="text-gray-500">Total Jobs</p>
+      <p class="text-2xl font-bold">{{ total_jobs }}</p>
+    </div>
+
+    <div class="bg-green-50 p-6 shadow rounded">
+      <p class="text-gray-500">Completed</p>
+      <p class="text-2xl font-bold text-green-600">{{ completed_jobs }}</p>
+    </div>
+
+    <div class="bg-yellow-50 p-6 shadow rounded">
+      <p class="text-gray-500">Pending</p>
+      <p class="text-2xl font-bold text-yellow-600">{{ pending_jobs }}</p>
+    </div>
+
+    <div class="bg-blue-50 p-6 shadow rounded">
+      <p class="text-gray-500">Total Revenue</p>
+      <p class="text-2xl font-bold text-blue-600">₹{{ total_revenue }}</p>
+    </div>
+  </div>
+
+  <!-- Service Revenue -->
+  <div class="bg-white shadow rounded p-6 mb-8">
+    <h3 class="text-xl font-semibold mb-4">💰 Service-wise Revenue</h3>
+    <table class="w-full">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="p-3 text-left">Service</th>
+          <th class="p-3 text-left">Jobs</th>
+          <th class="p-3 text-left">Revenue</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in service_revenue %}
+        <tr class="border-t">
+          <td class="p-3">{{ s.service_type__name }}</td>
+          <td class="p-3">{{ s.count }}</td>
+          <td class="p-3">₹{{ s.revenue }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mechanic Performance -->
+  <div class="bg-white shadow rounded p-6">
+    <h3 class="text-xl font-semibold mb-4">🔧 Mechanic Performance</h3>
+    <table class="w-full">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="p-3 text-left">Mechanic</th>
+          <th class="p-3 text-left">Jobs Assigned</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in mechanic_performance %}
+        <tr class="border-t">
+          <td class="p-3">{{ m.mechanic__username }}</td>
+          <td class="p-3">{{ m.jobs }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% endif %}
+
+</div>
+{% endblock %}

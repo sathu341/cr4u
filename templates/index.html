@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Car4U | Vehicle Service Network{% endblock %}
+
+{% block content %}
+
+<style>
+  @keyframes fadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  .fade-up {
+    animation: fadeUp 1s ease-out forwards;
+  }
+
+  .delay-1 { animation-delay: 0.3s; }
+  .delay-2 { animation-delay: 0.6s; }
+  .delay-3 { animation-delay: 0.9s; }
+
+  .float {
+    animation: float 4s ease-in-out infinite;
+  }
+</style>
+
+<!-- HERO SECTION -->
+<!-- HERO SECTION -->
+<section
+  class="relative overflow-hidden text-white pb-32 bg-cover bg-center w-full"
+  style="background-image: url('{% static 'images/servicecar.png' %}');"
+>
+
+  <!-- Dark Overlay -->
+  <div class="absolute inset-0 bg-black/60"></div>
+
+  <div class="relative max-w-6xl mx-auto px-6 py-24 text-center">
+
+    <h1 class="text-4xl md:text-5xl font-bold mb-6 opacity-0 fade-up">
+      Smart Vehicle Service, Anytime Anywhere
+    </h1>
+
+    <p class="max-w-2xl mx-auto text-lg mb-8 opacity-0 fade-up delay-1">
+      Car4U is a centralized vehicle service platform connecting customers,
+      garage owners, and mechanics.
+    </p>
+
+    <a href="{% url 'login' %}"
+       class="inline-block bg-yellow-400 text-indigo-900 font-semibold px-8 py-3 rounded-lg
+              hover:bg-yellow-500 transition opacity-0 fade-up delay-2">
+      Book a Service
+    </a>
+  </div>
+
+  <!-- Floating Cards -->
+  <div class="absolute inset-x-0 bottom-10 flex justify-center gap-6 z-10">
+    <div class="bg-white text-gray-800 px-6 py-4 rounded-xl shadow-lg float">
+      🔧 Certified Mechanics
+    </div>
+
+    <div class="bg-white text-gray-800 px-6 py-4 rounded-xl shadow-lg float delay-2">
+      🚗 All Vehicle Types
+    </div>
+
+    <div class="bg-white text-gray-800 px-6 py-4 rounded-xl shadow-lg float delay-3">
+      📍 Wide Service Network
+    </div>
+  </div>
+
+</section>
+
+<!-- MISSION & VISION -->
+<section class="py-20 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-gray-800">Our Purpose</h2>
+      <p class="text-gray-600 mt-2">
+        Driving trust, transparency, and efficiency in vehicle servicing
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+      <!-- Mission -->
+      <div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition">
+        <div class="flex items-center mb-4">
+          <span class="text-3xl mr-3">🎯</span>
+          <h3 class="text-2xl font-semibold text-gray-800">Our Mission</h3>
+        </div>
+        <p class="text-gray-600 leading-relaxed">
+          Our mission is to provide a reliable, transparent, and user-friendly
+          vehicle service platform that connects customers with trusted garage
+          owners and certified mechanics, ensuring quality service and customer
+          satisfaction.
+        </p>
+      </div>
+
+      <!-- Vision -->
+      <div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition">
+        <div class="flex items-center mb-4">
+          <span class="text-3xl mr-3">🚀</span>
+          <h3 class="text-2xl font-semibold text-gray-800">Our Vision</h3>
+        </div>
+        <p class="text-gray-600 leading-relaxed">
+          Our vision is to become a leading digital vehicle service ecosystem,
+          empowering customers with seamless service booking, real-time tracking,
+          and intelligent management across a nationwide service network.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- STATISTICS / COUNTERS -->
+<section class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-gray-800">
+        Our Growing Network
+      </h2>
+      <p class="text-gray-600 mt-2">
+        Trusted by customers and professionals across the region
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+
+      <!-- Customers -->
+      <div class="bg-gray-50 p-8 rounded-xl shadow hover:shadow-lg transition">
+        <div class="text-4xl mb-3">👥</div>
+        <h3 class="text-4xl font-bold text-blue-600">5,000+</h3>
+        <p class="text-gray-600 mt-2">Happy Customers</p>
+      </div>
+
+      <!-- Mechanics -->
+      <div class="bg-gray-50 p-8 rounded-xl shadow hover:shadow-lg transition">
+        <div class="text-4xl mb-3">🔧</div>
+        <h3 class="text-4xl font-bold text-blue-600">250+</h3>
+        <p class="text-gray-600 mt-2">Certified Mechanics</p>
+      </div>
+
+      <!-- Garages -->
+      <div class="bg-gray-50 p-8 rounded-xl shadow hover:shadow-lg transition">
+        <div class="text-4xl mb-3">🏭</div>
+        <h3 class="text-4xl font-bold text-blue-600">120+</h3>
+        <p class="text-gray-600 mt-2">Partner Garages</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}

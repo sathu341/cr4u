@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Add Vehicle | Car4U{% endblock %}
+
+{% block content %}
+
+<div class="max-w-xl mx-auto bg-white p-6 rounded-lg shadow">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Add Vehicle</h2>
+
+    <form method="post" class="space-y-4">
+        {% csrf_token %}
+
+        <!-- Vehicle Type -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Vehicle Type</label>
+            {{ form.vehicle_type }}
+        </div>
+
+        <!-- Brand -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Brand</label>
+            {{ form.brand }}
+        </div>
+
+        <!-- Model -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Model</label>
+            {{ form.model }}
+        </div>
+
+        <!-- Registration Number -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Registration Number</label>
+            {{ form.registration_number }}
+        </div>
+
+        <!-- Mileage -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Mileage (KM)</label>
+            {{ form.mileage }}
+        </div>
+
+        <button type="submit"
+            class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">
+            Save Vehicle
+        </button>
+    </form>
+</div>
+
+{% endblock %}

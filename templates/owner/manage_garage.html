@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Manage Garage{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto p-6">
+
+  <h1 class="text-2xl font-bold mb-6">
+    {% if edit_garage %}Edit Garage{% else %}Add Garage{% endif %}
+  </h1>
+
+  <!-- FORM -->
+  <form method="POST" class="bg-white p-6 rounded shadow mb-10">
+    {% csrf_token %}
+
+    <div class="grid grid-cols-1 md:grid-cols-1 gap-4">
+        <label>Name</label>
+      {{ form.name }}
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-1 gap-4">
+      <label>City</label>
+      {{ form.city }}
+    </div>
+
+    <div class="mt-4">
+        <label>Address</label>
+      {{ form.address }}
+    </div>
+
+    <div class="mt-4">
+        <label>Phone Number</label>
+      {{ form.phone }}
+    </div>
+
+    <button class="mt-6 bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
+      {% if edit_garage %}Update{% else %}Add{% endif %} Garage
+    </button>
+  </form>
+
+  <!-- GARAGE LIST -->
+  <h2 class="text-xl font-semibold mb-4">My Garages</h2>
+
+  <div class="grid gap-4">
+    {% for garage in garages %}
+    <div class="bg-gray-50 p-4 rounded shadow flex justify-between items-center">
+      <div>
+        <h3 class="font-bold">{{ garage.name }}</h3>
+        <p class="text-sm text-gray-600">{{ garage.city }} | {{ garage.phone }}</p>
+      </div>
+
+      <div class="space-x-3">
+        <a href="{% url 'edit_garage' garage.id %}"
+           class="text-blue-600 hover:underline">Edit</a>
+
+        <a href="{% url 'delete_garage' garage.id %}"
+           onclick="return confirm('Delete this garage?')"
+           class="text-red-600 hover:underline">Delete</a>
+      </div>
+    </div>
+    {% empty %}
+    <p>No garages added yet.</p>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

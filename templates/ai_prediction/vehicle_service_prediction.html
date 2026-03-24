@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block title %}Book Service | Car4U{% endblock %}
+
+{% block content %}
+
+<div class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+<div class="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-4xl">
+
+    <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">
+        Vehicle Maintenance Prediction
+    </h2>
+
+    <form method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {% csrf_token %}
+
+        <!-- Left Column --> 
+         <div>
+            <label>Vehicle</label>
+            <select name="vehicle">
+                {% for vh in vehicle %}
+                <option value={{vh.id}}>{{vh.registration_number}}</option>
+                {% endfor %}
+                <option vlaue="" selected>Select Vehicle</option>
+            </select>
+         </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Mileage</label>
+            <input type="number" name="Mileage" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Reported Issues</label>
+            <input type="number" name="Reported_Issues" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Vehicle Age</label>
+            <input type="number" name="Vehicle_Age" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Engine Size</label>
+            <input type="number" step="0.1" name="Engine_Size" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Odometer Reading</label>
+            <input type="number" name="Odometer_Reading" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Insurance Premium</label>
+            <input type="number" name="Insurance_Premium" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Service History</label>
+            <input type="number" name="Service_History" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Accident History</label>
+            <input type="number" name="Accident_History" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Fuel Efficiency</label>
+            <input type="number" step="0.1" name="Fuel_Efficiency" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Last Service Year</label>
+            <input type="number" name="Last_Service_Year" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Last Service Month</label>
+            <input type="number" name="Last_Service_Month" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Days Since Last Service</label>
+            <input type="number" name="Days_Since_Last_Service" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Warranty Remaining Days</label>
+            <input type="number" name="Warranty_Remaining_Days" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <!-- Full Width Button -->
+        <div class="md:col-span-2 text-center mt-4">
+            <button type="submit"
+                class="bg-blue-600 text-white px-8 py-3 rounded-xl hover:bg-blue-700 transition duration-300 shadow-lg">
+                Predict
+            </button>
+        </div>
+    </form>
+
+    {% if prediction %}
+    <div class="mt-8 p-4 rounded-xl text-center 
+        {% if 'Needed' in prediction %}
+            bg-red-100 text-red-700
+        {% else %}
+            bg-green-100 text-green-700
+        {% endif %}
+        ">
+        <h3 class="text-xl font-semibold">
+            Result: {{ prediction }}
+        </h3>
+    </div>
+    {% endif %}
+
+</div>
+
+</div>
+
+{% endblock %}

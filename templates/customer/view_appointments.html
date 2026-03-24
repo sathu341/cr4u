@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}My Appointments{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-6 py-10">
+
+    <h2 class="text-3xl font-bold text-gray-800 mb-6">
+        📅 My Appointments
+    </h2>
+
+    {% if appointments %}
+    <div class="bg-white shadow-lg rounded-lg overflow-x-auto">
+        <table class="min-w-full text-sm text-left">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="px-6 py-3">Vehicle</th>
+                    <th class="px-6 py-3">Service</th>
+                    <th class="px-6 py-3">Garage</th>
+                    <th class="px-6 py-3">Date</th>
+                    <th class="px-6 py-3">Time</th>
+                    <th class="px-6 py-3">Mechanic</th>
+                    <th class="px-6 py-3">Status</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y">
+
+                {% for appointment in appointments %}
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        {{ appointment.vehicle.registration_number }}
+                    </td>
+
+                    <td class="px-6 py-3">
+                        {{ appointment.service_type.name }}
+                    </td>
+
+                    <td class="px-6 py-3">
+                        {{ appointment.garage.name }}
+                    </td>
+
+                    <td class="px-6 py-3">
+                        {{ appointment.appointment_date }}
+                    </td>
+
+                    <td class="px-6 py-3">
+                        {{ appointment.appointment_time }}
+                    </td>
+
+                    <td class="px-6 py-3">
+                        {% if appointment.mechanic %}
+                            {{ appointment.mechanic.username }}
+                        {% else %}
+                            <span class="text-gray-400">Not Assigned</span>
+                        {% endif %}
+                    </td>
+
+                    <td class="px-6 py-3">
+                        {% if appointment.status == "booked" %}
+                            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs">
+                                Booked
+                            </span>
+
+                        {% elif appointment.status == "assigned" %}
+                            <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs">
+                                Assigned
+                            </span>
+
+                        {% elif appointment.status == "in_progress" %}
+                            <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs">
+                                In Progress
+                            </span>
+
+                        {% elif appointment.status == "completed" %}
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs">
+                                Completed
+                            </span>
+
+                        {% elif appointment.status == "cancelled" %}
+                            <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs">
+                                Cancelled
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+        <div class="bg-yellow-100 text-yellow-800 p-4 rounded">
+            You have no appointments yet.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

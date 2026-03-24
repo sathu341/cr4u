@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}Customer Dashboard | Car4U{% endblock %}
+
+{% block content %}
+
+<div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">
+        Welcome, {{ request.user.username }}
+    </h1>
+    <p class="text-gray-600">
+        Manage your vehicles, bookings, and service history
+    </p>
+</div>
+
+<!-- Dashboard Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+    <!-- My Vehicles -->
+    <div class="bg-white p-5 rounded shadow">
+        <h3 class="text-lg font-semibold mb-2">My Vehicles</h3>
+        <p class="text-gray-500 text-sm mb-4">
+            View and manage registered vehicles
+      
+        </p>
+        <a href="/my-vehicles" class="text-blue-600 font-medium hover:underline">
+            View Vehicles →
+        </a>
+    </div>
+
+    <!-- Book Service -->
+    <div class="bg-white p-5 rounded shadow">
+        <h3 class="text-lg font-semibold mb-2">Book Service</h3>
+        <p class="text-gray-500 text-sm mb-4">
+            Schedule a service appointment
+        </p>
+        <a href="/appointments/book-service" class="text-blue-600 font-medium hover:underline">
+            Book Now →
+        </a>
+    </div>
+
+    <!-- Appointments -->
+    <div class="bg-white p-5 rounded shadow">
+        <h3 class="text-lg font-semibold mb-2">My Appointments</h3>
+        <p class="text-gray-500 text-sm mb-4">
+            Track service status in real-time
+        </p>
+        <a href="/appointments/my-appointments/" class="text-blue-600 font-medium hover:underline">
+            View Appointments →
+        </a>
+    </div>
+
+    <!-- Service History -->
+    <div class="bg-white p-5 rounded shadow">
+        <h3 class="text-lg font-semibold mb-2">Service History</h3>
+        <p class="text-gray-500 text-sm mb-4">
+            Complete service records & feedback
+        </p>
+        <a href="{% url 'history' %}" class="text-blue-600 font-medium hover:underline">
+            View History →
+        </a>
+    </div>
+
+</div>
+
+<!-- Alerts Section -->
+<div class="mt-10 bg-yellow-100 border-l-4 border-yellow-500 p-4 rounded">
+    <h4 class="font-semibold text-yellow-800">
+        Predictive Maintenance Alert
+    </h4>
+    <p class="text-yellow-700 text-sm mt-1">
+        Your vehicle may require an oil change based on mileage history.
+    </p>
+</div>
+
+<!-- Recent Activity -->
+<div class="mt-10 bg-white p-6 rounded shadow">
+    <h3 class="text-lg font-semibold mb-4">Recent Activity</h3>
+
+    <ul class="space-y-3 text-sm text-gray-600">
+        <li>✔ Service booked at Car4U – Mangaluru</li>
+        <li>✔ Invoice generated for last service</li>
+        <li>✔ Feedback submitted successfully</li>
+    </ul>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Owner Dashboard | Car4U{% endblock %}
+
+{% block content %}
+
+<div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">
+        Garage Owner Dashboard
+    </h1>
+    <p class="text-gray-600">
+        Manage garages, mechanics, inventory, and revenue
+    </p>
+</div>
+
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+    <div class="bg-white p-5 rounded shadow">
+        <h3 class="text-lg font-semibold">Total Garages</h3>
+        <p class="text-3xl font-bold text-blue-600 mt-2">3</p>
+    </div>
+
+    <div class="bg-white p-5 rounded shadow">
+        <h3 class="text-lg font-semibold">Active Mechanics</h3>
+        <p class="text-3xl font-bold text-green-600 mt-2">12</p>
+    </div>
+
+    <div class="bg-white p-5 rounded shadow">
+        <h3 class="text-lg font-semibold">Today’s Appointments</h3>
+        <p class="text-3xl font-bold text-purple-600 mt-2">8</p>
+    </div>
+
+    <div class="bg-white p-5 rounded shadow">
+        <h3 class="text-lg font-semibold">Monthly Revenue</h3>
+        <p class="text-3xl font-bold text-yellow-600 mt-2">₹45,000</p>
+    </div>
+
+</div>
+
+<!-- Management Actions -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+
+    <div class="bg-white p-6 rounded shadow">
+        <h3 class="text-lg font-semibold mb-2">Garage Management</h3>
+        <p class="text-gray-500 text-sm mb-4">
+            Add and manage multiple garage locations
+        </p>
+        <a href="garage/manage/" class="text-blue-600 hover:underline">
+            Manage Garages →
+        </a>
+    </div>
+
+    <div class="bg-white p-6 rounded shadow">
+        <h3 class="text-lg font-semibold mb-2">Mechanic Allocation</h3>
+        <p class="text-gray-500 text-sm mb-4">
+            Assign mechanics to service jobs
+        </p>
+        <a href="{% url 'view_book_service' %}" class="text-blue-600 hover:underline">
+            Assign Mechanics →
+        </a>
+    </div>
+
+    <div class="bg-white p-6 rounded shadow">
+        <h3 class="text-lg font-semibold mb-2">Inventory Control</h3>
+        <p class="text-gray-500 text-sm mb-4">
+            Track spare parts and stock alerts
+        </p>
+        <a href="{% url 'inventory_manage' %}" class="text-blue-600 hover:underline">
+            View Inventory →
+        </a>
+    </div>
+
+    <div class="bg-white p-6 rounded shadow">
+        <h3 class="text-lg font-semibold mb-2">Reports & Analytics</h3>
+        <p class="text-gray-500 text-sm mb-4">
+            Analyze performance and revenue
+        </p>
+        <a href="{% url 'reports_analytics' %}" class="text-blue-600 hover:underline">
+            View Reports →
+        </a>
+    </div>
+      <div class="bg-white p-6 rounded shadow">
+        <h3 class="text-lg font-semibold mb-2">Service Prediction</h3>
+        <p class="text-gray-500 text-sm mb-4">
+            Analyze performance and revenue
+        </p>
+        <a href="{% url 'predict' %}" class="text-blue-600 hover:underline">
+           Vechicle Service Prediction →
+        </a>
+    </div>
+</div>
+
+{% endblock content %}

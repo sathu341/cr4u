@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}My Service History{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-6 py-10">
+
+    <h2 class="text-3xl font-bold mb-6 text-gray-800">
+        🛠 My Service History
+    </h2>
+
+    {% if services %}
+    <div class="overflow-x-auto bg-white shadow-lg rounded-lg">
+        <table class="min-w-full text-sm text-left">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="px-6 py-3">Vehicle</th>
+                    <th class="px-6 py-3">Service Type</th>
+                    <th class="px-6 py-3">Mechanic</th>
+                    <th class="px-6 py-3">Date</th>
+                    <th class="px-6 py-3">Cost</th>
+                    <th class="px-6 py-3">Notes</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y">
+
+                {% for service in services %}
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        {{ service.vehicle.registration_number }}
+                    </td>
+
+                    <td class="px-6 py-3">
+                        {{ service.service_type.name }}
+                    </td>
+
+                    <td class="px-6 py-3">
+                        {% if service.mechanic %}
+                            {{ service.mechanic.username }}
+                        {% else %}
+                            <span class="text-gray-400">Not Assigned</span>
+                        {% endif %}
+                    </td>
+
+                    <td class="px-6 py-3">
+                        {{ service.service_date }}
+                    </td>
+
+                    <td class="px-6 py-3 font-semibold text-green-600">
+                        ₹ {{ service.service_cost }}
+                    </td>
+
+                    <td class="px-6 py-3">
+                        {{ service.notes|default:"-" }}
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+        <div class="bg-yellow-100 text-yellow-800 p-4 rounded">
+            No service history found.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

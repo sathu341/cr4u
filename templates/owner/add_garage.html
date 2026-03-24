@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Add Garage{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-6 py-10">
+
+  <h2 class="text-3xl font-bold text-gray-800 mb-6">
+    🏠 Add Your Garage
+  </h2>
+
+ <form method="POST" id="garageForm" class="bg-white shadow-lg rounded-lg p-8 space-y-5">
+    {% csrf_token %}
+
+ <div>
+  <label class="block font-semibold mb-1">Garage Name</label>
+  <input type="text" id="name" name="name" required
+    class="w-full border rounded px-4 py-2 focus:ring focus:ring-blue-300">
+  <p id="nameError" class="text-red-500 text-sm hidden"></p>
+</div>
+
+  <div>
+  <label class="block font-semibold mb-1">Phone Number</label>
+  <input type="text" id="phone" name="phone" required
+    class="w-full border rounded px-4 py-2 focus:ring focus:ring-blue-300">
+  <p id="phoneError" class="text-red-500 text-sm hidden"></p>
+</div>
+<div>
+  <label class="block font-semibold mb-1">Address</label>
+  <textarea id="address" name="address" rows="3" required
+    class="w-full border rounded px-4 py-2 focus:ring focus:ring-blue-300"></textarea>
+  <p id="addressError" class="text-red-500 text-sm hidden"></p>
+</div>
+
+  <div>
+  <label class="block font-semibold mb-1">City</label>
+  <input type="text" id="city" name="city" required
+    class="w-full border rounded px-4 py-2 focus:ring focus:ring-blue-300">
+  <p id="cityError" class="text-red-500 text-sm hidden"></p>
+</div>
+
+    <div class="flex justify-end">
+      <button type="submit"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded">
+        Save Garage
+      </button>
+    </div>
+  </form>
+
+</div>
+
+<script>
+document.getElementById("garageForm").addEventListener("submit", function(e){
+
+    let isValid = true;
+
+    // Get values
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const city = document.getElementById("city").value.trim();
+
+    // Error elements
+    const nameError = document.getElementById("nameError");
+    const phoneError = document.getElementById("phoneError");
+    const addressError = document.getElementById("addressError");
+    const cityError = document.getElementById("cityError");
+
+    // Reset errors
+    [nameError, phoneError, addressError, cityError].forEach(el => {
+        el.classList.add("hidden");
+        el.textContent = "";
+    });
+
+    // Garage Name validation
+    if(name.length < 3){
+        nameError.textContent = "Garage name must be at least 3 characters.";
+        nameError.classList.remove("hidden");
+        isValid = false;
+    }
+
+    // Phone validation (10 digits only)
+    const phonePattern = /^[0-9]{10}$/;
+    if(!phonePattern.test(phone)){
+        phoneError.textContent = "Phone must be exactly 10 digits.";
+        phoneError.classList.remove("hidden");
+        isValid = false;
+    }
+
+    // Address validation
+    if(address.length < 5){
+        addressError.textContent = "Address must be at least 5 characters.";
+        addressError.classList.remove("hidden");
+        isValid = false;
+    }
+
+    // City validation (letters only, min 3)
+    const cityPattern = /^[A-Za-z\s]{3,}$/;
+    if(!cityPattern.test(city)){
+        cityError.textContent = "City must be at least 3 letters and contain only alphabets.";
+        cityError.classList.remove("hidden");
+        isValid = false;
+    }
+
+    // Stop submit if invalid
+    if(!isValid){
+        e.preventDefault();
+    }
+
+});
+</script>
+{% endblock %}

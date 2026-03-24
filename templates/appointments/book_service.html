@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Book Service | Car4U{% endblock %}
+
+{% block content %}
+
+<div class="max-w-xl mx-auto bg-white p-6 rounded-lg shadow">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">
+        Book Vehicle Service
+    </h2>
+
+    <form method="post" class="space-y-4">
+        {% csrf_token %}
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">
+                Select Vehicle
+            </label>
+            {{ form.vehicle }}
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">
+                Service Type
+            </label>
+            {{ form.service_type }}
+        </div>
+              <div>
+            <label class="block text-sm font-medium text-gray-700">
+               Garage
+            </label>
+            {{ form.garage }}
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700">
+                Appointment Date
+            </label>
+            {{ form.appointment_date }}
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">
+                Appointment Time
+            </label>
+            {{ form.appointment_time }}
+        </div>
+
+        <button type="submit"
+            class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">
+            Book Service
+        </button>
+    </form>
+</div>
+
+{% endblock %}
